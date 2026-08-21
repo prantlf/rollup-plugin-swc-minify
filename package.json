@@ -21,6 +21,7 @@
   "type": "module",
   "module": "lib/index.js",
   "main": "lib/index.cjs",
+  "types": "lib/index.d.ts",
   "files": [
     "lib"
   ],
@@ -32,7 +33,7 @@
     "lint": "biome lint *.js lib test",
     "check": "node test",
     "cover": "c8 node test",
-    "test": "biome lint *.js lib test && c8 node test"
+    "test": "biome lint *.js lib test && tsc --noEmit --skipLibCheck test/types.ts && c8 node test"
   },
   "c8": {
     "check-coverage": true,
@@ -53,7 +54,8 @@
     "c8": "^10.1.3",
     "rollup": "^4.40.0",
     "tehanu": "^1.0.1",
-    "tehanu-repo-coco": "^1.0.1"
+    "tehanu-repo-coco": "^1.0.1",
+    "typescript": "^7.0.2"
   },
   "peerDependencies": {
     "rollup": "^2 || ^3 || ^4"
